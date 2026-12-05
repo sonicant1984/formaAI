@@ -253,3 +253,10 @@ section[id] { scroll-margin-top: 4.5rem; }
 .topic { position: relative; padding-top: 1.6rem; }
 .topic-n { position: absolute; top: 1.1rem; right: 1.25rem; font-family: var(--serif); font-size: 1.6rem; color: #a9c6c0; line-height: 1; }
 .topic h3 { font-size: 1.15rem; padding-right: 2rem; }
+
+/* Recursos: grupos e acesso */
+.tool-group { font-family: var(--sans); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1.2rem 0 .6rem; }
+.tool-group:first-of-type { margin-top: .2rem; }
+.tool-list .access { display: block; font-style: normal; font-size: .75rem; color: var(--accent-dark); margin-top: .15rem; }
+.tool-stage header a.tag { text-decoration: none; }
+td .copy { margin-left: .35rem; font-size: .72rem; padding: .1rem .45rem; }
