@@ -180,3 +180,10 @@ tr:last-child td { border-bottom: 0; }
   .site-header, .site-footer, .copy, .filters, .nav-toggle { display: none !important; }
   body { background: #fff; }
 }
+
+/* Perfis da equipa */
+.profile h4 { font-family: var(--sans); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .4rem; }
+.profile .list { font-size: .92rem; }
+.pubs li { margin: .5rem 0; }
+.orcid { display: inline-block; margin-left: .4rem; font-size: .78rem; font-weight: 600; color: #4d7a12; text-decoration: none; border: 1px solid #a6ce39; border-radius: 999px; padding: .1rem .55rem; }
+.orcid:hover { background: #a6ce39; color: #fff; }

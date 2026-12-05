@@ -1,6 +1,6 @@
 # formaAI
 
-Site da formação **Processo científico e inteligência artificial: da ideação à divulgação científica** (2.ª edição, ESSAlcoitão, 2025/26), publicado com GitHub Pages.
+Site da formação **Processo científico e inteligência artificial: da ideação à divulgação científica** (2.ª edição, ESSAlcoitão, 2026/27), publicado com GitHub Pages.
 
 ## Atualizar datas, horários e salas
 
