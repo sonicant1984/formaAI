@@ -10,6 +10,8 @@ Comandos:
                                       encripta a apresentação da sessão N para materiais/
   gerir.py prompts N ficheiro.md --drive-id ID --modificado DATA
                                       importa os prompts da sessão N (Google Doc exportado em Markdown)
+  gerir.py remover-pdf N / remover-prompts N
+                                      retira o PDF da sessão / repõe os prompts pré-definidos
   gerir.py gerar                       gera todas as páginas e encripta as das sessões
   gerir.py fonte-abrir / fonte-fechar  desencripta / volta a encriptar a fonte (para editar o código)
 
@@ -133,6 +135,27 @@ def cmd_prompts(a):
     print(f"Prompts da sessão {a.n}: {len(ps)} importados." + (" (sem títulos: a sessão fica sem prompts próprios)" if not ps else ""))
 
 
+def cmd_remover_pdf(a):
+    m = mat()
+    s = m["sessoes"].setdefault(str(a.n), {})
+    pdf = s.pop("pdf", None)
+    if pdf and (REPO / pdf["ficheiro"]).exists():
+        (REPO / pdf["ficheiro"]).unlink()
+    guardar_mat(m)
+    print(f"PDF da sessão {a.n} retirado." if pdf else f"A sessão {a.n} não tinha PDF.")
+
+
+def cmd_remover_prompts(a):
+    fonte_abrir()
+    f = SRC / "prompts" / f"sessao-{a.n}.json"
+    if f.exists():
+        f.unlink()
+    m = mat()
+    m["sessoes"].setdefault(str(a.n), {}).pop("prompts", None)
+    guardar_mat(m)
+    print(f"Sessão {a.n}: repostos os prompts pré-definidos.")
+
+
 def cmd_gerar(_):
     fonte_abrir()
     out = WORK / "out"
@@ -177,6 +200,8 @@ def main():
         p.add_argument("--modificado", default="")
         if c == "pdf":
             p.add_argument("--nome", default="")
+    for c in ("remover-pdf", "remover-prompts"):
+        sp.add_parser(c).add_argument("n", type=int, choices=range(1, 7))
     sp.add_parser("gerar")
     sp.add_parser("fonte-abrir")
     sp.add_parser("fonte-fechar")
@@ -188,6 +213,10 @@ def main():
         cmd_pdf(a)
     elif a.cmd == "prompts":
         cmd_prompts(a)
+    elif a.cmd == "remover-pdf":
+        cmd_remover_pdf(a)
+    elif a.cmd == "remover-prompts":
+        cmd_remover_prompts(a)
     elif a.cmd == "gerar":
         cmd_gerar(a)
     elif a.cmd == "fonte-abrir":
