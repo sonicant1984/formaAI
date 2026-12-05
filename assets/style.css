@@ -301,3 +301,15 @@ td .copy { margin-left: .35rem; font-size: .72rem; padding: .1rem .45rem; }
 .process-note { color: var(--muted); max-width: 46rem; margin-bottom: 1.25rem; }
 .hero-motif { display: flex; justify-content: center; }
 .hero-motif .motif-lg { display: block; margin: 0 auto; }
+
+/* Materiais da sessão */
+.material { display: grid; grid-template-columns: 1fr auto; gap: 1rem 1.5rem; align-items: center; }
+.material-info { display: flex; gap: 1rem; align-items: center; min-width: 0; }
+.material-info h3 { margin: 0; }
+.material-info p { overflow-wrap: anywhere; }
+.material-ico { flex: none; width: 3rem; height: 3.6rem; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent-dark); font-size: .75rem; font-weight: 700; letter-spacing: .05em; display: grid; place-items: center; background: var(--accent-soft); }
+.material-acoes { display: flex; gap: .6rem; flex-wrap: wrap; }
+.material-acoes .btn { padding: .6rem 1.1rem; }
+.pdf-estado { grid-column: 1 / -1; margin: 0; }
+.pdf-estado:empty { display: none; }
+@media (max-width: 640px) { .material { grid-template-columns: 1fr; } }

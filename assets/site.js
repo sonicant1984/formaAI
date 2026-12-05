@@ -107,3 +107,44 @@
     form.hidden = true; ok.hidden = false;
   });
 })();
+
+// Apresentações das sessões: o PDF está encriptado no site e a chave só existe dentro da página reservada
+(function () {
+  function hex(h) { return new Uint8Array(h.match(/../g).map(function (x) { return parseInt(x, 16); })); }
+  document.querySelectorAll('[data-pdf]').forEach(function (box) {
+    var estado = box.querySelector('.pdf-estado');
+    var url = null;
+    function obter() {
+      if (url) return Promise.resolve(url);
+      if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('sem WebCrypto'));
+      return fetch(box.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        return crypto.subtle.importKey('raw', hex(box.getAttribute('data-k')), { name: 'AES-CBC' }, false, ['decrypt'])
+          .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-CBC', iv: hex(box.getAttribute('data-iv')) }, key, buf); });
+      }).then(function (pdf) {
+        url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+        return url;
+      });
+    }
+    box.querySelectorAll('button[data-acao]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var abrir = b.getAttribute('data-acao') === 'abrir';
+        var janela = abrir ? window.open('', '_blank') : null;
+        if (janela) { try { janela.document.title = 'A abrir…'; janela.document.body.innerHTML = '<p style="font-family:sans-serif;padding:2rem">A preparar a apresentação…</p>'; } catch (e) {} }
+        estado.textContent = 'A preparar o ficheiro…';
+        obter().then(function (u) {
+          estado.textContent = '';
+          if (abrir && janela) { janela.location.href = u; return; }
+          var a = document.createElement('a');
+          a.href = u; a.download = box.getAttribute('data-nome') || 'apresentacao.pdf';
+          document.body.appendChild(a); a.click(); a.remove();
+        }).catch(function () {
+          if (janela) janela.close();
+          estado.textContent = 'Não foi possível abrir o ficheiro. Recarregue a página e tente de novo.';
+        });
+      });
+    });
+  });
+})();
