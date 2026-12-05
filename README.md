@@ -14,7 +14,7 @@ Edite apenas `assets/config.js`. Os campos vazios aparecem no site como "A defin
 | O curso | `curso.html` |
 | Programa | `programa.html` |
 | Sessões 1–6, com os prompts de cada sessão (reservado) | `sessao-1.html` … `sessao-6.html` |
-| Avaliação | `avaliacao.html` |
+| Avaliação (integrada em O curso) | `curso.html#avaliacao` |
 | Recursos (ferramentas, ética, referenciais, bibliografia) | `recursos.html` |
 | Inscrição | `inscricao.html` |
 | Participantes (reservado) | `participantes.html` |
@@ -30,4 +30,4 @@ As páginas `sessao-1.html` … `sessao-6.html` e `participantes.html` estão en
 
 A inscrição é feita num Google Form (página `inscricao.html`); as respostas ficam numa folha Google Sheets na conta do coordenador.
 
-`ferramentas.html`, `etica-recursos.html` e `prompts.html` redirecionam para as novas páginas.
+`ferramentas.html`, `etica-recursos.html`, `prompts.html` e `avaliacao.html` redirecionam para as novas páginas.

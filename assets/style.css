@@ -298,3 +298,4 @@ td .copy { margin-left: .35rem; font-size: .72rem; padding: .1rem .45rem; }
   .motif-lg .m-arc-label { font-size: 22px; }
   .hero-motif { margin-top: 2rem; }
 }
+.process-note { color: var(--muted); max-width: 46rem; margin-bottom: 1.25rem; }
