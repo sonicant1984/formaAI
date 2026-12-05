@@ -1,5 +1,5 @@
 /*
-  formaAI — DATAS, HORÁRIOS E SALAS DAS SESSÕES
+  Forma·IA — DATAS, HORÁRIOS E SALAS DAS SESSÕES
   ------------------------------------------------
   Este é o único ficheiro a editar para atualizar a calendarização.
   Escreva o texto tal como deve aparecer no site, entre aspas.

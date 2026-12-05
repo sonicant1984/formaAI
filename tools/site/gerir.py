@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gerador do site formaAI.
+"""Gerador do site Forma·IA.
 
 O código-fonte das páginas (que inclui o conteúdo das sessões) está encriptado em tools/site/fonte.enc,
 porque o repositório é público. Tudo exige a variável de ambiente FORMAAI_PASS (palavra-passe do site).
@@ -174,7 +174,7 @@ def cmd_gerar(_):
     from gerar import LOCK_SVG  # mesmo ecrã de entrada da página de Participantes
     subprocess.run(["npx", "--yes", "staticrypt@3", *[str(enc / n) for n in SESSOES], "-p", pw(), "--short",
                     "--remember", "30", "-c", "staticrypt.json", "-d", str(REPO),
-                    "--template-title", "Conteúdo reservado · formaAI",
+                    "--template-title", "Conteúdo reservado · Forma·IA",
                     "--template-instructions", LOCK_SVG + "Conteúdo de acesso reservado às pessoas inscritas na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe é enviada por email após a inscrição. <a href='inscricao.html'>Formulário de inscrição</a>.",
                     "--template-placeholder", "Palavra-passe", "--template-button", "Entrar",
                     "--template-remember", "Lembrar-me neste dispositivo", "--template-error", "Palavra-passe incorreta.",

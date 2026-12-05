@@ -1,4 +1,4 @@
-/* formaAI — estilo partilhado */
+/* Forma·IA — estilo partilhado */
 :root {
   --ink: #1c2430;
   --muted: #5b6675;
@@ -32,8 +32,10 @@ img { max-width: 100%; }
 /* Cabeçalho */
 .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
-.brand { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
-.brand span { color: var(--accent); }
+.brand { font-family: var(--serif); font-size: 1.85rem; line-height: 1; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; display: inline-flex; align-items: baseline; white-space: nowrap; }
+.brand .brand-no { display: inline-block; width: .27em; height: .27em; border-radius: 50%; background: var(--accent); margin: 0 .1em 0 .12em; transform: translateY(-.12em); }
+.brand .brand-ia { color: var(--accent); letter-spacing: .02em; }
+@media (max-width: 640px) { .brand { font-size: 1.55rem; } }
 .nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: .35rem .7rem; font: inherit; font-size: .9rem; color: var(--ink); cursor: pointer; }
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .15rem; }
 .site-nav a { display: block; padding: .4rem .65rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: .92rem; }

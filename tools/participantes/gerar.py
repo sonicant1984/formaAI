@@ -94,7 +94,7 @@ def main(csv_path):
     motif_svg = m.group(0) if m else ""
     main_html = main_html.replace("{motif_svg}", motif_svg)
     page = re.sub(r'<main id="conteudo">.*?</main>', lambda m: f'<main id="conteudo">{main_html}</main>', shell, flags=re.S)
-    page = re.sub(r"<title>.*?</title>", "<title>Participantes · formaAI</title>", page, flags=re.S)
+    page = re.sub(r"<title>.*?</title>", "<title>Participantes · Forma·IA</title>", page, flags=re.S)
     page = page.replace(' aria-current="page"', "")
     page = page.replace('<a href="participantes.html">', '<a href="participantes.html" aria-current="page">')
 
@@ -110,7 +110,7 @@ def main(csv_path):
         src.write_text(page, encoding="utf-8")
         subprocess.run(["npx", "--yes", "staticrypt@3", str(src), "-p", pw, "--short", "--remember", "30",
             "-c", "staticrypt.json", "-d", str(ROOT),
-            "--template-title", "Conteúdo reservado · formaAI",
+            "--template-title", "Conteúdo reservado · Forma·IA",
             "--template-instructions", LOCK_SVG + "Conteúdo de acesso reservado às pessoas inscritas na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe é enviada por email após a inscrição. <a href='inscricao.html'>Formulário de inscrição</a>.",
             "--template-placeholder", "Palavra-passe", "--template-button", "Entrar",
             "--template-remember", "Lembrar-me neste dispositivo", "--template-error", "Palavra-passe incorreta.",
