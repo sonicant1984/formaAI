@@ -75,3 +75,35 @@
     update();
   }
 })();
+
+/* Formulário de inscrição (envia para o Google Forms) */
+(function () {
+  var form = document.getElementById('inscricao');
+  if (!form) return;
+  var frame = document.getElementById('gf-alvo');
+  var err = form.querySelector('.form-error');
+  var ok = document.querySelector('.form-ok');
+  var sent = false;
+  form.addEventListener('submit', function (ev) {
+    var msgs = [];
+    form.querySelectorAll('input').forEach(function (i) { i.classList.remove('invalid'); });
+    ['entry.1869042731', 'entry.1498274965'].forEach(function (n) {
+      var i = form.elements[n]; if (!i.value.trim()) { i.classList.add('invalid'); msgs.push('nome'); }
+    });
+    var em = form.elements['entry.810462571'];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { em.classList.add('invalid'); msgs.push('email'); }
+    var consent = form.querySelector('input[type=radio]:checked');
+    if (!consent) msgs.push('autorização');
+    if (msgs.length) {
+      ev.preventDefault();
+      err.textContent = 'Preencha o primeiro e o último nome, um email válido e responda à pergunta da autorização.';
+      err.hidden = false; return;
+    }
+    err.hidden = true; sent = true;
+    var b = form.querySelector('button'); b.disabled = true; b.textContent = 'A enviar…';
+  });
+  frame.addEventListener('load', function () {
+    if (!sent) return;
+    form.hidden = true; ok.hidden = false;
+  });
+})();

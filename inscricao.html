@@ -7,7 +7,7 @@
 <title>Inscrição · formaAI</title>
 <meta name="description" content="Formação para docentes da ESSAlcoitão: Processo científico e inteligência artificial — da ideação à divulgação científica (2.ª edição).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6f6a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'%3EfA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=1e38bf5e">
+<link rel="stylesheet" href="assets/style.css?v=7234888d">
 </head>
 <body>
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -40,9 +40,32 @@
 <div class="callout teal" style="margin-top:1.5rem"><strong>Datas.</strong> 6 sessões presenciais, de 28 de janeiro a 12 de fevereiro de 2027, das 14h00 às 18h00. <a href="programa.html">Ver programa</a></div>
 <p class="small muted" style="margin-top:1.25rem">Os dados recolhidos servem apenas para organizar a formação. O nome, a categoria e a fotografia publicada no site da ESSA só aparecem na página de Participantes se o autorizar no formulário, e essa página é visível apenas para os formandos.</p>
 </div>
-<div class="form-frame">
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdu4cEFytAqDt7Br5nIMydSNdXd12Gyp1F_4LX52pKRyu7-6w/viewform?embedded=true" title="Formulário de inscrição" loading="lazy">A carregar…</iframe>
-<p class="small muted" style="margin-top:.6rem">O formulário não aparece? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdu4cEFytAqDt7Br5nIMydSNdXd12Gyp1F_4LX52pKRyu7-6w/viewform" target="_blank" rel="noopener">Abra-o numa nova janela</a>.</p>
+<div>
+<div class="card signup">
+<form id="inscricao" action="https://docs.google.com/forms/d/e/1FAIpQLSdu4cEFytAqDt7Br5nIMydSNdXd12Gyp1F_4LX52pKRyu7-6w/formResponse" method="POST" target="gf-alvo" novalidate>
+  <div class="field-row">
+    <label class="field"><span>Primeiro nome</span><input name="entry.1869042731" autocomplete="given-name" required></label>
+    <label class="field"><span>Último nome</span><input name="entry.1498274965" autocomplete="family-name" required></label>
+  </div>
+  <label class="field"><span>Email institucional</span><input type="email" name="entry.810462571" autocomplete="email" placeholder="nome@essa.scml.pt" required></label>
+  <fieldset class="field">
+    <legend>Autoriza que o seu nome, categoria e fotografia (do site da ESSA) apareçam na página de Participantes, visível só para os formandos?</legend>
+    <label class="choice"><input type="radio" name="entry.1666510837" value="Sim, autorizo" required> Sim, autorizo</label>
+    <label class="choice"><input type="radio" name="entry.1666510837" value="Não autorizo"> Não autorizo</label>
+  </fieldset>
+  <input type="hidden" name="fvv" value="1"><input type="hidden" name="pageHistory" value="0">
+  <p class="form-error" role="alert" hidden></p>
+  <button type="submit" class="btn">Enviar inscrição</button>
+</form>
+<div class="form-ok" hidden>
+  <h3>Inscrição recebida</h3>
+  <p>Obrigado. Vai receber por email a palavra-passe de acesso aos conteúdos das sessões.</p>
+  <p class="small muted" style="margin-top:.6rem"><a href="programa.html">Ver o programa</a></p>
+</div>
+<iframe name="gf-alvo" id="gf-alvo" title="Envio do formulário" hidden></iframe>
+</div>
+<p class="small muted" style="margin-top:.6rem">Problemas com o formulário? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdu4cEFytAqDt7Br5nIMydSNdXd12Gyp1F_4LX52pKRyu7-6w/viewform" target="_blank" rel="noopener">Inscreva-se no Google Forms</a>.</p>
+</div>
 </div>
 </div></div></section>
 </main>
@@ -52,7 +75,7 @@
     <div>Dúvidas: <a href="mailto:fernanda.coelho@essa.scml.pt">secretariado do curso</a></div>
   </div>
 </footer>
-<script src="assets/config.js?v=1e38bf5e"></script>
-<script src="assets/site.js?v=1e38bf5e"></script>
+<script src="assets/config.js?v=7234888d"></script>
+<script src="assets/site.js?v=7234888d"></script>
 </body>
 </html>

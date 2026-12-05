@@ -211,3 +211,27 @@ tr:last-child td { border-bottom: 0; }
 /* Conteúdo reservado */
 .lock { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; color: var(--muted); }
 .lock svg { width: .8rem; height: .8rem; }
+
+/* Formulário de inscrição */
+.signup { padding: 1.75rem; }
+.signup form { display: grid; gap: 1.1rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+.field { display: grid; gap: .35rem; border: 0; }
+.field > span, .field legend { font-size: .85rem; font-weight: 600; color: var(--ink); }
+.field legend { margin-bottom: .5rem; line-height: 1.45; }
+.field input:not([type=radio]) { font: inherit; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.field input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.field input.invalid { border-color: #b23b3b; }
+.choice { display: flex; gap: .6rem; align-items: center; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; margin-top: .4rem; }
+.choice input { accent-color: var(--accent); width: 1rem; height: 1rem; }
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.btn { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .8rem 1.4rem; cursor: pointer; justify-self: start; }
+.btn:hover { background: var(--accent-dark); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.form-error { color: #b23b3b; font-size: .9rem; }
+.form-ok { text-align: center; padding: 1.5rem .5rem; }
+.form-ok h3 { color: var(--accent-dark); font-size: 1.5rem; }
+.signup form > *, .field-row > * { min-width: 0; }
+.field { min-width: 0; margin: 0; padding: 0; }
+.field input:not([type=radio]) { width: 100%; box-sizing: border-box; }
