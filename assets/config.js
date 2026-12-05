@@ -9,12 +9,12 @@
     1: { data: "15 de janeiro de 2027", horario: "14h00–18h00", sala: "Sala 113" },
 */
 window.FORMAAI_SESSOES = {
-  1: { data: "", horario: "", sala: "" },
-  2: { data: "", horario: "", sala: "" },
-  3: { data: "", horario: "", sala: "" },
-  4: { data: "", horario: "", sala: "" },
-  5: { data: "", horario: "", sala: "" },
-  6: { data: "", horario: "", sala: "" }
+  1: { data: "28 de janeiro de 2027", horario: "14h00–18h00", sala: "" },
+  2: { data: "1 de fevereiro de 2027", horario: "14h00–18h00", sala: "" },
+  3: { data: "4 de fevereiro de 2027", horario: "14h00–18h00", sala: "" },
+  4: { data: "5 de fevereiro de 2027", horario: "14h00–18h00", sala: "" },
+  5: { data: "11 de fevereiro de 2027", horario: "14h00–18h00", sala: "" },
+  6: { data: "12 de fevereiro de 2027", horario: "14h00–18h00", sala: "" }
 };
 
 /* Prazos da avaliação (opcional). */
