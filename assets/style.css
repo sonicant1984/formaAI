@@ -260,3 +260,41 @@ section[id] { scroll-margin-top: 4.5rem; }
 .tool-list .access { display: block; font-style: normal; font-size: .75rem; color: var(--accent-dark); margin-top: .15rem; }
 .tool-stage header a.tag { text-decoration: none; }
 td .copy { margin-left: .35rem; font-size: .72rem; padding: .1rem .45rem; }
+
+/* Gráfico do processo (motivo) */
+.motif .m-line { fill: none; stroke: #b9c9c5; }
+.motif .m-arc { fill: none; stroke: var(--warm); stroke-dasharray: 5 6; opacity: .55; }
+.motif .m-arc.on { opacity: 1; stroke-dasharray: none; }
+.motif .m-node { fill: var(--bg); stroke: var(--accent); }
+.motif .m-node.on { fill: var(--accent); }
+.motif .m-label { font-family: var(--sans); font-size: 14px; fill: var(--muted); }
+.motif .m-arc-label { fill: var(--warm); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.motif a .m-step { cursor: pointer; }
+.motif a:hover .m-node, .motif a:focus .m-node { fill: var(--accent); }
+.motif a:hover .m-label, .motif a:focus .m-label { fill: var(--ink); }
+.motif-sm { width: 11rem; height: auto; flex: none; }
+.motif-lg { width: 100%; height: auto; max-width: 52rem; }
+.head-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
+@media (max-width: 700px) {
+  .head-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .head-grid .motif-sm { order: -1; width: 6.5rem; }
+}
+
+/* Página inicial simplificada */
+.hero { padding: 4.5rem 0 2.5rem; }
+.hero h1 { max-width: 18ch; }
+.hero-meta { margin-top: 1.25rem; color: var(--muted); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.actions .btn { text-decoration: none; display: inline-block; }
+.btn-ghost { background: transparent; color: var(--accent-dark); border: 1px solid var(--accent); }
+.btn-ghost:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.hero-motif { margin-top: 3rem; }
+.sessions.compact .session-row { padding: .8rem 1.25rem; grid-template-columns: 2.5rem 1fr auto; }
+.sessions.compact .num { font-size: 1.6rem; }
+.sessions.compact h3 { font-size: 1.1rem; }
+.sessions.compact { gap: .5rem; }
+@media (max-width: 700px) {
+  .motif-lg .m-label:not(.m-arc-label) { display: none; }
+  .motif-lg .m-arc-label { font-size: 22px; }
+  .hero-motif { margin-top: 2rem; }
+}

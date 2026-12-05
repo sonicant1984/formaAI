@@ -85,10 +85,13 @@ def main(csv_path):
             "1 participante inscrito que autorizou a publicação dos seus dados nesta página." if n == 1 else
             f"{n} participantes inscritos que autorizaram a publicação dos seus dados nesta página.")
     main_html = f"""
-<div class="page-head"><div class="wrap"><p class="eyebrow">Participantes</p><h1>Quem está na formação</h1><p class="lede">{lede}</p></div></div>
+<div class="page-head"><div class="wrap head-grid"><div><p class="eyebrow">Participantes</p><h1>Quem está na formação</h1><p class="lede">{lede}</p></div>{{motif_svg}}</div></div>
 <section><div class="wrap"><div class="participants">{cards}</div><p class="small muted" style="margin-top:1.25rem">Fotografias e categorias retiradas da página de docentes do site da ESSAlcoitão. Para corrigir os seus dados, contacte o secretariado.</p></div></section>
 """
     shell = (ROOT / "equipa.html").read_text(encoding="utf-8")
+    m = re.search(r'<svg class="motif motif-sm".*?</svg>', shell, flags=re.S)
+    motif_svg = m.group(0) if m else ""
+    main_html = main_html.replace("{motif_svg}", motif_svg)
     page = re.sub(r'<main id="conteudo">.*?</main>', lambda m: f'<main id="conteudo">{main_html}</main>', shell, flags=re.S)
     page = re.sub(r"<title>.*?</title>", "<title>Participantes · formaAI</title>", page, flags=re.S)
     page = page.replace(' aria-current="page"', "")
