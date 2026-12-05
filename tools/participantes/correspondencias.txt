@@ -1,0 +1,1 @@
+# email|slug do docente (ver docentes_essa.txt), para casos em que o nome inscrito não corresponde

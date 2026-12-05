@@ -5,7 +5,7 @@ Uso:  FORMAAI_PASS=... python3 -I tools/participantes/gerar.py inscricoes.csv
 Usa equipa.html como molde (cabeçalho e rodapé do site).
 Só volta a encriptar se a lista mudou (ver ultimo.sha).
 """
-import csv, hashlib, html, os, re, subprocess, sys, tempfile, unicodedata
+import csv, difflib, hashlib, html, os, re, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,18 +20,37 @@ def docentes():
     for line in (HERE / "docentes_essa.txt").read_text(encoding="utf-8").splitlines():
         if not line.strip(): continue
         slug, foto, nome, cat, dep = line.split("|")
-        out.append(dict(nome=nome, cat=cat, dep=dep,
+        out.append(dict(slug=slug, nome=nome, cat=cat, dep=dep,
                         foto=None if "sem-foto" in foto else f"https://www.essa.pt/wp-content/uploads/{foto}"))
     return out
 
-def match(primeiro, ultimo, docs):
+def overrides():
+    """correspondencias.txt: linhas 'email|slug-do-docente' para casos que o nome não resolve."""
+    f = HERE / "correspondencias.txt"
+    out = {}
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if "|" in line and not line.startswith("#"):
+                e, slug = line.split("|", 1)
+                out[e.strip().lower()] = slug.strip()
+    return out
+
+def match(primeiro, ultimo, email, docs, ov):
+    if email.strip().lower() in ov:
+        return next((d for d in docs if d["slug"] == ov[email.strip().lower()]), None)
     p, u = norm(primeiro).split(), norm(ultimo).split()
     if not p or not u: return None
     hits = [d for d in docs if p[0] in norm(d["nome"]).split() and u[-1] in norm(d["nome"]).split()]
-    return hits[0] if len(hits) == 1 else None
+    if len(hits) == 1: return hits[0]
+    if hits: return None
+    # tolerância a gralhas no último nome (ex.: "Loppes" -> "Lopes")
+    near = [d for d in docs if p[0] in norm(d["nome"]).split()
+            and any(difflib.SequenceMatcher(None, u[-1], t).ratio() >= 0.8 for t in norm(d["nome"]).split()[1:])]
+    return near[0] if len(near) == 1 else None
 
 def main(csv_path):
     docs = docentes()
+    ov = overrides()
     rows, sem = [], []
     text = Path(csv_path).read_text(encoding="utf-8-sig")
     r = list(csv.reader(text.splitlines()))
@@ -43,7 +62,7 @@ def main(csv_path):
         if key in seen: continue
         seen.add(key)
         nome = f"{row[1].strip()} {row[2].strip()}"
-        d = match(row[1], row[2], docs)
+        d = match(row[1], row[2], row[3], docs, ov)
         if not d: sem.append(nome)
         rows.append((nome, d))
     rows.sort(key=lambda x: norm(x[0]))
