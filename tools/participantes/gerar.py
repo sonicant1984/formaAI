@@ -80,14 +80,14 @@ def main(csv_path):
         cat = f'{E(d["cat"])}<br>{E(d["dep"])}' if d else "Docente da ESSAlcoitão"
         cards += f'<div class="card participant">{av}<h3>{E(nome)}</h3><p class="small muted">{cat}</p></div>'
     if not cards:
-        cards = '<div class="placeholder" style="grid-column:1/-1">Ainda não há participantes a mostrar. A lista é atualizada à medida que chegam as inscrições.</div>'
+        cards = '<div class="placeholder" style="grid-column:1/-1">Ainda não existem participantes a apresentar. A lista é atualizada diariamente com as novas inscrições.</div>'
     n = len(rows)
-    lede = ("Docentes da ESSAlcoitão inscritos na 2.ª edição." if n == 0 else
-            "1 participante inscrito que autorizou a publicação dos seus dados nesta página." if n == 1 else
-            f"{n} participantes inscritos que autorizaram a publicação dos seus dados nesta página.")
+    lede = ("Participantes na 2.ª edição da formação." if n == 0 else
+            "1 pessoa inscrita autorizou a publicação dos seus dados nesta página." if n == 1 else
+            f"{n} pessoas inscritas autorizaram a publicação dos seus dados nesta página.")
     main_html = f"""
-<div class="page-head"><div class="wrap head-grid"><div><p class="eyebrow">Participantes</p><h1>Quem está na formação</h1><p class="lede">{lede}</p></div>{{motif_svg}}</div></div>
-<section><div class="wrap"><div class="participants">{cards}</div><p class="small muted" style="margin-top:1.25rem">Fotografias e categorias retiradas da página de docentes do site da ESSAlcoitão. Para corrigir os seus dados, contacte o secretariado.</p></div></section>
+<div class="page-head"><div class="wrap head-grid"><div><p class="eyebrow">Participantes</p><h1>Participantes na formação</h1><p class="lede">{lede}</p></div>{{motif_svg}}</div></div>
+<section><div class="wrap"><div class="participants">{cards}</div><p class="small muted" style="margin-top:1.25rem">Fotografias e categorias retiradas da página de docentes do site da ESSAlcoitão. Os pedidos de correção de dados devem ser dirigidos ao secretariado.</p></div></section>
 """
     shell = (ROOT / "equipa.html").read_text(encoding="utf-8")
     m = re.search(r'<svg class="motif motif-sm".*?</svg>', shell, flags=re.S)
@@ -111,7 +111,7 @@ def main(csv_path):
         subprocess.run(["npx", "--yes", "staticrypt@3", str(src), "-p", pw, "--short", "--remember", "30",
             "-c", "staticrypt.json", "-d", str(ROOT),
             "--template-title", "Conteúdo reservado · formaAI",
-            "--template-instructions", LOCK_SVG + "Este conteúdo está reservado aos formandos inscritos na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe é enviada por email depois da inscrição. Ainda não se inscreveu? <a href='inscricao.html'>Inscreva-se aqui</a>.",
+            "--template-instructions", LOCK_SVG + "Conteúdo de acesso reservado às pessoas inscritas na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe é enviada por email após a inscrição. <a href='inscricao.html'>Formulário de inscrição</a>.",
             "--template-placeholder", "Palavra-passe", "--template-button", "Entrar",
             "--template-remember", "Lembrar-me neste dispositivo", "--template-error", "Palavra-passe incorreta.",
             "--template-toggle-show", "Mostrar palavra-passe", "--template-toggle-hide", "Ocultar palavra-passe",

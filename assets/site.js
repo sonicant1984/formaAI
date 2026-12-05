@@ -96,7 +96,7 @@
     if (!consent) msgs.push('autorização');
     if (msgs.length) {
       ev.preventDefault();
-      err.textContent = 'Preencha o primeiro e o último nome, um email válido e responda à pergunta da autorização.';
+      err.textContent = 'É necessário indicar o primeiro e o último nome, um email válido e responder à questão sobre a autorização.';
       err.hidden = false; return;
     }
     err.hidden = true; sent = true;
