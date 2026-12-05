@@ -8,4 +8,4 @@ Corre todos os dias (tarefa agendada). Passos:
 
 Se alguém não for reconhecido (nome diferente do site da ESSA), acrescente uma linha `email|slug` em `correspondencias.txt`.
 
-Só entram as pessoas que responderam "Sim, autorizo". A fotografia e a categoria vêm de `docentes_essa.txt` (página de docentes da ESSA). O CSV das inscrições nunca é guardado no repositório.
+Só entram as pessoas que responderam "Sim" à autorização (as respostas antigas "Sim, autorizo" também contam). A fotografia e a categoria vêm de `docentes_essa.txt` (página de docentes da ESSA). O CSV das inscrições nunca é guardado no repositório.
