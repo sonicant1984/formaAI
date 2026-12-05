@@ -23,3 +23,9 @@ Edite apenas `assets/config.js`. Os campos vazios aparecem no site como "A defin
 Estilo em `assets/style.css`; comportamento (menu, datas, copiar, filtros, lista de verificação) em `assets/site.js`.
 
 O site tem `noindex` e `robots.txt` para não aparecer em motores de pesquisa, mas continua acessível a quem tiver o endereço.
+
+## Conteúdo reservado
+
+As páginas `sessao-1.html` … `sessao-6.html` e `participantes.html` estão encriptadas (StatiCrypt) e só abrem com a palavra-passe dos formandos. Não as edite diretamente no GitHub: são geradas a partir de fontes que não estão neste repositório.
+
+A inscrição é feita num Google Form (página `inscricao.html`); as respostas ficam numa folha Google Sheets na conta do coordenador.

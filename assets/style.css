@@ -190,3 +190,24 @@ tr:last-child td { border-bottom: 0; }
 .profile .avatar { width: 5.5rem; height: 5.5rem; font-size: 1.6rem; }
 .avatar.photo { overflow: hidden; background: var(--line); }
 .avatar.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+
+/* Inscrição */
+.site-nav a.cta { background: var(--accent); color: #fff; font-weight: 600; }
+.site-nav a.cta:hover, .site-nav a.cta[aria-current="page"] { background: var(--accent-dark); color: #fff; }
+.form-frame iframe { width: 100%; height: 1150px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+@media (max-width: 1100px) {
+  .nav-toggle { display: block; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; padding: .5rem 1.5rem 1rem; }
+}
+
+/* Participantes */
+.participants { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1rem; }
+.participant { text-align: center; padding: 1.5rem 1rem; }
+.participant .avatar { width: 6rem; height: 6rem; margin: 0 auto .9rem; font-size: 1.7rem; }
+.participant h3 { font-size: 1.1rem; margin-bottom: .25rem; }
+
+/* Conteúdo reservado */
+.lock { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; color: var(--muted); }
+.lock svg { width: .8rem; height: .8rem; }
