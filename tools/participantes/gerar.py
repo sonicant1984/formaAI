@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Gera e encripta participantes.html a partir das inscrições (CSV do Google Forms).
+
+Uso:  FORMAAI_PASS=... python3 -I tools/participantes/gerar.py inscricoes.csv
+Usa equipa.html como molde (cabeçalho e rodapé do site).
+Só volta a encriptar se a lista mudou (ver ultimo.sha).
+"""
+import csv, hashlib, html, os, re, subprocess, sys, tempfile, unicodedata
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+E = html.escape
+
+def norm(x):
+    return "".join(c for c in unicodedata.normalize("NFD", x.lower()) if unicodedata.category(c) != "Mn")
+
+def docentes():
+    out = []
+    for line in (HERE / "docentes_essa.txt").read_text(encoding="utf-8").splitlines():
+        if not line.strip(): continue
+        slug, foto, nome, cat, dep = line.split("|")
+        out.append(dict(nome=nome, cat=cat, dep=dep,
+                        foto=None if "sem-foto" in foto else f"https://www.essa.pt/wp-content/uploads/{foto}"))
+    return out
+
+def match(primeiro, ultimo, docs):
+    p, u = norm(primeiro).split(), norm(ultimo).split()
+    if not p or not u: return None
+    hits = [d for d in docs if p[0] in norm(d["nome"]).split() and u[-1] in norm(d["nome"]).split()]
+    return hits[0] if len(hits) == 1 else None
+
+def main(csv_path):
+    docs = docentes()
+    rows, sem = [], []
+    text = Path(csv_path).read_text(encoding="utf-8-sig")
+    r = list(csv.reader(text.splitlines()))
+    seen = set()
+    for row in r[1:]:
+        if len(row) < 5 or not row[1].strip(): continue
+        if not row[4].strip().lower().startswith("sim"): continue
+        key = row[3].strip().lower() or norm(row[1] + row[2])
+        if key in seen: continue
+        seen.add(key)
+        nome = f"{row[1].strip()} {row[2].strip()}"
+        d = match(row[1], row[2], docs)
+        if not d: sem.append(nome)
+        rows.append((nome, d))
+    rows.sort(key=lambda x: norm(x[0]))
+
+    cards = ""
+    for nome, d in rows:
+        w = nome.split()
+        ini = (w[0][0] + w[-1][0]).upper()
+        if d and d["foto"]:
+            av = (f'<span class="avatar photo"><img src="{d["foto"]}" alt="" loading="lazy" '
+                  f'onerror="this.parentNode.classList.remove(\'photo\');this.parentNode.textContent=\'{ini}\'"></span>')
+        else:
+            av = f'<span class="avatar" aria-hidden="true">{ini}</span>'
+        cat = f'{E(d["cat"])}<br>{E(d["dep"])}' if d else "Docente da ESSAlcoitão"
+        cards += f'<div class="card participant">{av}<h3>{E(nome)}</h3><p class="small muted">{cat}</p></div>'
+    if not cards:
+        cards = '<div class="placeholder" style="grid-column:1/-1">Ainda não há participantes a mostrar. A lista é atualizada à medida que chegam as inscrições.</div>'
+    n = len(rows)
+    lede = ("Docentes da ESSAlcoitão inscritos na 2.ª edição." if n == 0 else
+            "1 participante inscrito que autorizou a publicação dos seus dados nesta página." if n == 1 else
+            f"{n} participantes inscritos que autorizaram a publicação dos seus dados nesta página.")
+    main_html = f"""
+<div class="page-head"><div class="wrap"><p class="eyebrow">Participantes</p><h1>Quem está na formação</h1><p class="lede">{lede}</p></div></div>
+<section><div class="wrap"><div class="participants">{cards}</div><p class="small muted" style="margin-top:1.25rem">Fotografias e categorias retiradas da página de docentes do site da ESSAlcoitão. Para corrigir os seus dados, contacte o secretariado.</p></div></section>
+"""
+    shell = (ROOT / "equipa.html").read_text(encoding="utf-8")
+    page = re.sub(r'<main id="conteudo">.*?</main>', lambda m: f'<main id="conteudo">{main_html}</main>', shell, flags=re.S)
+    page = re.sub(r"<title>.*?</title>", "<title>Participantes · formaAI</title>", page, flags=re.S)
+    page = page.replace(' aria-current="page"', "")
+    page = page.replace('<a href="participantes.html">', '<a href="participantes.html" aria-current="page">')
+
+    digest = hashlib.sha256(page.encode()).hexdigest()
+    sha_file = HERE / "ultimo.sha"
+    if sha_file.exists() and sha_file.read_text().strip() == digest and (ROOT / "participantes.html").exists():
+        print(f"SEM ALTERACOES ({n} participantes)")
+        return
+    pw = os.environ.get("FORMAAI_PASS")
+    if not pw: sys.exit("Falta a variável FORMAAI_PASS")
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "participantes.html"
+        src.write_text(page, encoding="utf-8")
+        subprocess.run(["npx", "--yes", "staticrypt@3", str(src), "-p", pw, "--short", "--remember", "30",
+            "-c", "staticrypt.json", "-d", str(ROOT),
+            "--template-title", "Conteúdo reservado · formaAI",
+            "--template-instructions", "Este conteúdo está reservado aos formandos inscritos na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe é enviada por email depois da inscrição. Ainda não se inscreveu? <a href='inscricao.html'>Inscreva-se aqui</a>.",
+            "--template-placeholder", "Palavra-passe", "--template-button", "Entrar",
+            "--template-remember", "Lembrar-me neste dispositivo", "--template-error", "Palavra-passe incorreta.",
+            "--template-toggle-show", "Mostrar palavra-passe", "--template-toggle-hide", "Ocultar palavra-passe",
+            "--template-color-primary", "#2f6f6a", "--template-color-secondary", "#f6f4ef"],
+            check=True, stdout=subprocess.DEVNULL, cwd=HERE)
+    sha_file.write_text(digest + "\n")
+    print(f"ATUALIZADO ({n} participantes)")
+    if sem: print("SEM CORRESPONDENCIA NA LISTA DA ESSA:", "; ".join(sem))
+
+if __name__ == "__main__":
+    main(sys.argv[1])

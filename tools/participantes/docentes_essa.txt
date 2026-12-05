@@ -1,0 +1,28 @@
+ana-isabel-vieira|2024/05/ana-vieira-800x622-1.jpg|Ana Isabel Vieira|Diretora de Departamento|Fisioterapia
+ana-margarida-ramalho|2024/05/ana-margarida-ramalho.jpg|Ana Margarida Ramalho|Diretora de Departamento|Terapia da Fala
+elia-silva-pinto|2024/04/elia-silva-pinto.png|Élia Silva Pinto|Diretora de Departamento|Terapia Ocupacional
+ana-claudia-lopes|2024/11/sem-foto.jpg|Ana Cláudia Lopes|Professora Adjunta|Terapia da Fala
+ana-luisa-oliveira|2024/11/sem-foto.jpg|Ana Luísa Oliveira|Professora Coordenadora|Fisioterapia
+isabel-guimaraes|2024/05/isabel-guimaraes.jpg|Isabel Guimarães|Professora Coordenadora|Terapia da Fala
+antonio-alves-lopes|2024/05/antonio-alves-lopes.jpg|António Alves Lopes|Professor Adjunto|Fisioterapia
+cristina-dos-santos|2024/04/cristina-dos-santos.jpg|Cristina dos Santos|Professora Adjunta|Fisioterapia
+cristina-dos-santos-cardoso-de-sa|2024/05/cristina-sa.jpg|Cristina dos Santos Cardoso de Sá|Professora Coordenadora|Fisioterapia
+cristina-vieira-da-silva|2024/05/cristina-vieira-silva.jpg|Cristina Vieira da Silva|Professora Adjunta|Terapia Ocupacional
+diogo-joao-tomas|2026/01/diogo-tomas-800x622-1.jpg|Diogo João Tomás|Professor Adjunto|Fisioterapia
+elena-pimentel-fonseca|2024/11/sem-foto.jpg|Elena Pimentel Fonseca|Professora Adjunta|Terapia Ocupacional
+ines-tello-rodrigues|2024/05/ines-tello-rodrigues.jpg|Inês Tello R. M. Rodrigues|Professora Adjunta|Terapia da Fala
+isabel-baleia-batista|2024/05/isabel-baleia-batista.jpg|Isabel Baleia Batista|Professora Adjunta|Fisioterapia
+isabel-ferreira|2024/05/isabel-ferreira.jpg|Isabel Ferreira|Professora Adjunta|Terapia Ocupacional
+jaqueline-carmona|2024/04/jaqueline-carmona.jpg|Jaqueline Carmona|Professora Adjunta|Terapia da Fala
+joao-casaca|2024/05/joao-casaca.jpg|João Casaca|Professor Adjunto|Fisioterapia
+joao-pedro-mira-cadima|2024/10/joao-cadima.jpg|João Pedro Mira Cadima|Professor Adjunto|Terapia Ocupacional
+jose-esteves|2024/05/jose-esteves.jpg|José Esteves|Professor Adjunto|Fisioterapia
+luisa-taveira|2024/05/luisa-taveira.jpg|Luísa Taveira|Professora Adjunta|Terapia da Fala
+marc-reis|2024/10/marc-reis.jpg|Marc Reis|Professor Adjunto|Fisioterapia
+maria-da-lapa-rosado|2024/05/maria-lapa-rosado.jpg|Maria da Lapa Rosado|Professora Adjunta|Fisioterapia
+maria-elisabete-martins|2024/04/elisabete-martins.jpg|Maria Elisabete Martins|Professora Adjunta|Fisioterapia
+nuno-manuel-moreira|2024/05/nuno-manuel-moreira.jpg|Nuno Manuel Moreira|Professor Adjunto|Terapia Ocupacional
+patricia-almeida|2024/04/patricia-almeida.jpg|Patrícia Almeida|Professora Adjunta|Fisioterapia
+rita-brandao|2024/05/rita-brandao.jpg|Rita Brandão|Professora Adjunta|Fisioterapia
+silvia-coelho-martins|2024/05/silvia-martins.jpg|Sílvia Coelho Martins|Professora Adjunta|Terapia Ocupacional
+vitor-hugo-azevedo|2024/10/vitor-hugo-azevedo.jpg|Vitor Hugo Azevedo|Professor Adjunto|Fisioterapia
