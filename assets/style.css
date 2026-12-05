@@ -236,3 +236,14 @@ tr:last-child td { border-bottom: 0; }
 .field { min-width: 0; margin: 0; padding: 0; }
 .field input:not([type=radio]) { width: 100%; box-sizing: border-box; }
 [hidden] { display: none !important; }
+
+/* Recursos: navegação interna */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.25rem 0 0; }
+.chip { font-size: .88rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .3rem .9rem; text-decoration: none; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+section[id] { scroll-margin-top: 4.5rem; }
+
+/* Prompts nas sessões */
+.anatomy-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.2rem; }
+.anatomy-box summary { cursor: pointer; font-weight: 600; color: var(--accent-dark); }
+.anatomy-box[open] summary { margin-bottom: .9rem; }
