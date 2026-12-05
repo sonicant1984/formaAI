@@ -1,4 +1,4 @@
-/* Forma·IA — comportamento partilhado */
+/* Ciênc·IA — comportamento partilhado */
 (function () {
   // Menu em ecrãs pequenos
   var toggle = document.querySelector('.nav-toggle');
