@@ -179,7 +179,7 @@ def cmd_gerar(_):
                     "--template-placeholder", "Palavra-passe", "--template-button", "Entrar",
                     "--template-remember", "Lembrar-me neste dispositivo", "--template-error", "Palavra-passe incorreta.",
                     "--template-toggle-show", "Mostrar palavra-passe", "--template-toggle-hide", "Ocultar palavra-passe",
-                    "--template-color-primary", "#2f6f6a", "--template-color-secondary", "#f7f8f7"],
+                    "--template-color-primary", "#00807c", "--template-color-secondary", "#f6f8fa"],
                    check=True, stdout=subprocess.DEVNULL, cwd=REPO / "tools" / "participantes")
     for n in SESSOES:
         if "staticrypt" not in (REPO / n).read_text(encoding="utf-8", errors="ignore").lower():
