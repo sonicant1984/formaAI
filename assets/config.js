@@ -19,6 +19,6 @@ window.FORMAAI_SESSOES = {
 
 /* Prazos da avaliação (opcional). */
 window.FORMAAI_PRAZOS = {
-  apresentacao: "",   // apresentação do projeto integrador
-  relatorio: ""       // entrega do relatório crítico individual
+  apresentacao: "12 de fevereiro de 2027 (Sessão 6)",   // apresentação do projeto integrador
+  relatorio: "19 de fevereiro de 2027"       // entrega do relatório crítico individual
 };
