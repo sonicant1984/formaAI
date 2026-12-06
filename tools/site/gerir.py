@@ -175,7 +175,7 @@ def cmd_gerar(_):
     subprocess.run(["npx", "--yes", "staticrypt@3", *[str(enc / n) for n in SESSOES], "-p", pw(), "--short",
                     "--remember", "30", "-c", "staticrypt.json", "-d", str(REPO),
                     "--template-title", "Conteúdo reservado · Ciênc·IA",
-                    "--template-instructions", LOCK_SVG + "Conteúdo de acesso reservado às pessoas inscritas na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe é partilhada com as pessoas inscritas antes do início da formação. <a href='inscricao.html'>Formulário de inscrição</a>.",
+                    "--template-instructions", LOCK_SVG + "Conteúdo de acesso reservado às pessoas inscritas na formação <em>Processo científico e inteligência artificial</em>. A palavra-passe será partilhada com os participantes antes do início da formação. <a href='inscricao.html'>Formulário de inscrição</a>.",
                     "--template-placeholder", "Palavra-passe", "--template-button", "Entrar",
                     "--template-remember", "Lembrar-me neste dispositivo", "--template-error", "Palavra-passe incorreta.",
                     "--template-toggle-show", "Mostrar palavra-passe", "--template-toggle-hide", "Ocultar palavra-passe",
