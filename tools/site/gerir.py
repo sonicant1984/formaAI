@@ -12,6 +12,10 @@ Comandos:
                                       importa os prompts da sessão N (Google Doc exportado em Markdown)
   gerir.py remover-pdf N / remover-prompts N
                                       retira o PDF da sessão / repõe os prompts pré-definidos
+  gerir.py pdf-texto ficheiro.pdf    extrai o texto de um PDF (para identificar recursos novos)
+  gerir.py recursos-estado            lista o que já existe na página Recursos (JSON)
+  gerir.py recursos-adicionar N ficheiro.json
+                                      acrescenta à página Recursos o que a apresentação da sessão N trouxe de novo
   gerir.py gerar                       gera todas as páginas e encripta as das sessões
   gerir.py fonte-abrir / fonte-fechar  desencripta / volta a encriptar a fonte (para editar o código)
 
@@ -156,6 +160,105 @@ def cmd_remover_prompts(a):
     print(f"Sessão {a.n}: repostos os prompts pré-definidos.")
 
 
+ETAPAS = ("planeamento", "pesquisa", "sintese", "analise", "escrita", "disseminacao")
+
+
+def cmd_pdf_texto(a):
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "pypdf"], check=True)
+        from pypdf import PdfReader
+    r = PdfReader(a.ficheiro)
+    for i, pg in enumerate(r.pages, 1):
+        print(f"\n=== página {i} ===")
+        print((pg.extract_text() or "").strip())
+
+
+def _extra_path():
+    fonte_abrir()
+    return SRC / "recursos_extra.json"
+
+
+def _norm(t):
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+def cmd_recursos_estado(_):
+    f = _extra_path()
+    ex = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    html = (REPO / "recursos.html").read_text(encoding="utf-8")
+    ferramentas = sorted(set(re.findall(r'<ul class="tool-list">.*?</ul>', html, re.S)))
+    nomes = sorted(set(re.findall(r'<li><a href="[^"]*" target="_blank" rel="noopener">([^<]+)</a>', "".join(ferramentas))))
+    grupos = {}
+    for st in re.finditer(r'<article class="tool-stage" id="([a-z]+)".*?</article>', html, re.S):
+        grupos[st.group(1)] = re.findall(r'<h4 class="tool-group">([^<]+)</h4>', st.group(0))
+    print(json.dumps({"etapas_e_grupos": grupos, "ferramentas_existentes": nomes,
+                      "acrescentos_anteriores": ex}, ensure_ascii=False, indent=1))
+    print("O resto da página (orientações, bibliografia, diretrizes de reporte) está em recursos.html.")
+
+
+def cmd_recursos_adicionar(a):
+    novo = json.loads(Path(a.ficheiro).read_text(encoding="utf-8"))
+    f = _extra_path()
+    ex = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    html = (REPO / "recursos.html").read_text(encoding="utf-8")
+    existentes = _norm(re.sub(r"<[^>]+>", " ", html))
+    url_ok = re.compile(r"^https?://[^\s\"'<>]+$")
+    origem = f"Sessão {a.n}"
+    res = {}
+    def txt(v, campo, maxl=400):
+        v = (v or "").strip()
+        if not v or len(v) > maxl or "<" in v:
+            raise ValueError(f"campo inválido: {campo}")
+        return v
+    for cat, campos in (("ferramentas", ("nome", "url", "descricao")), ("orientacoes", ("titulo", "descricao", "url")),
+                        ("bibliografia", ("referencia",)), ("reporte", ("titulo", "descricao"))):
+        lista = ex.setdefault(cat, [])
+        for item in novo.get(cat, []) or []:
+            try:
+                e = {k: txt(item.get(k), k, 600 if k == "referencia" else 400) for k in campos}
+                if "url" in item and item.get("url"):
+                    if not url_ok.match(item["url"].strip()):
+                        raise ValueError("url inválido")
+                    e["url"] = item["url"].strip()
+                if cat == "ferramentas":
+                    if item.get("etapa") not in ETAPAS:
+                        raise ValueError("etapa inválida")
+                    e["etapa"] = item["etapa"]
+                    if item.get("grupo"): e["grupo"] = txt(item["grupo"], "grupo", 80)
+                    if item.get("acesso"): e["acesso"] = txt(item["acesso"], "acesso", 120)
+                    chave = _norm(e["nome"])
+                    bloco = re.search(r'<article class="tool-stage" id="' + e["etapa"] + r'".*?</article>', html, re.S)
+                    nomes_etapa = {_norm(n) for n in re.findall(r'rel="noopener">([^<]+)</a>', bloco.group(0))} if bloco else set()
+                    if chave in nomes_etapa or any(_norm(x["nome"]) == chave and x["etapa"] == e["etapa"] for x in lista):
+                        continue
+                else:
+                    chave = _norm(e.get("titulo") or e.get("referencia"))[:60]
+                    if (chave and chave in existentes) or any(_norm(x.get("titulo") or x.get("referencia"))[:60] == chave for x in lista):
+                        continue
+                    if e.get("url") and e["url"] in html:
+                        continue
+            except ValueError as err:
+                print(f"Ignorado ({cat}): {err} — {str(item)[:80]}")
+                continue
+            e["origem"] = origem
+            lista.append(e)
+            res.setdefault(cat, []).append(e.get("nome") or e.get("titulo") or e.get("referencia")[:70])
+    f.write_text(json.dumps(ex, ensure_ascii=False, indent=1), encoding="utf-8")
+    m = mat()
+    s = m["sessoes"].setdefault(str(a.n), {})
+    pdf = s.get("pdf") or {}
+    s["recursos"] = dict(drive_id=pdf.get("drive_id", ""), modificado=pdf.get("modificado", ""),
+                         adicionados=sum(1 for v in ex.values() for x in v if x.get("origem") == origem))
+    guardar_mat(m)
+    if res:
+        for cat, v in res.items():
+            print(f"Acrescentado em {cat}: " + "; ".join(v))
+    else:
+        print("Nada de novo para a página Recursos.")
+
+
 def cmd_gerar(_):
     fonte_abrir()
     out = WORK / "out"
@@ -200,6 +303,11 @@ def main():
         p.add_argument("--modificado", default="")
         if c == "pdf":
             p.add_argument("--nome", default="")
+    sp.add_parser("pdf-texto").add_argument("ficheiro")
+    sp.add_parser("recursos-estado")
+    p = sp.add_parser("recursos-adicionar")
+    p.add_argument("n", type=int, choices=range(1, 7))
+    p.add_argument("ficheiro")
     for c in ("remover-pdf", "remover-prompts"):
         sp.add_parser(c).add_argument("n", type=int, choices=range(1, 7))
     sp.add_parser("gerar")
@@ -213,6 +321,12 @@ def main():
         cmd_pdf(a)
     elif a.cmd == "prompts":
         cmd_prompts(a)
+    elif a.cmd == "pdf-texto":
+        cmd_pdf_texto(a)
+    elif a.cmd == "recursos-estado":
+        cmd_recursos_estado(a)
+    elif a.cmd == "recursos-adicionar":
+        cmd_recursos_adicionar(a)
     elif a.cmd == "remover-pdf":
         cmd_remover_pdf(a)
     elif a.cmd == "remover-prompts":

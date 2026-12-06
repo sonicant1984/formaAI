@@ -20,8 +20,14 @@ Sincronizar (o que a tarefa diária faz):
    `python3 -I tools/site/gerir.py pdf N ficheiro.pdf --nome "<título no Drive>" --drive-id <id> --modificado <modifiedTime>`
 3. Doc de prompts novo ou alterado: exportar como `text/markdown` e correr
    `python3 -I tools/site/gerir.py prompts N ficheiro.md --drive-id <id> --modificado <modifiedTime>`
-4. `python3 -I tools/site/gerir.py gerar`
-5. Commit de `*.html`, `materiais/`, `tools/site/` e push.
+4. Página Recursos — sempre que um PDF é novo ou mudou (em `materiais.json`, `recursos` da sessão com drive_id/modificado
+   diferentes dos do `pdf`): `gerir.py pdf-texto ficheiro.pdf`, ler o texto, consultar `gerir.py recursos-estado` e
+   `recursos.html`, preparar um JSON só com o que é novo e correr `gerir.py recursos-adicionar N ficheiro.json`.
+   Formato: {"ferramentas":[{nome,url,descricao,etapa,grupo?,acesso?}], "orientacoes":[{titulo,descricao,url}],
+   "bibliografia":[{referencia (APA 7), url?}], "reporte":[{titulo,descricao}]}; etapa ∈ planeamento, pesquisa,
+   sintese, analise, escrita, disseminacao. Os prompts NUNCA vão para Recursos (página pública).
+5. `python3 -I tools/site/gerir.py gerar`
+6. Commit de `*.html`, `materiais/`, `tools/site/` e push.
 
 ## Proteção
 
