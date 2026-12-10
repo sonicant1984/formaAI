@@ -82,12 +82,10 @@ def main(csv_path):
     if not cards:
         cards = '<div class="placeholder" style="grid-column:1/-1">Ainda não existem participantes a apresentar. A lista é atualizada diariamente com as novas inscrições.</div>'
     n = len(rows)
-    lede = ("Participantes na 2.ª edição da formação." if n == 0 else
-            "1 pessoa inscrita autorizou a publicação dos seus dados nesta página." if n == 1 else
-            f"{n} pessoas inscritas autorizaram a publicação dos seus dados nesta página.")
+    lede = "Participantes na 2.ª edição da formação."
     main_html = f"""
 <div class="page-head"><div class="wrap head-grid"><div><p class="eyebrow">Participantes</p><h1>Participantes na formação</h1><p class="lede">{lede}</p></div>{{motif_svg}}</div></div>
-<section><div class="wrap"><div class="participants">{cards}</div><p class="small muted" style="margin-top:1.25rem">Fotografias e categorias retiradas da página de docentes do site da ESSAlcoitão. Os pedidos de correção de dados devem ser dirigidos ao secretariado.</p></div></section>
+<section><div class="wrap"><div class="participants">{cards}</div><p class="small muted" style="margin-top:1.25rem">Informação pública retirada da <a href="https://www.essa.pt/escola/docentes/" target="_blank" rel="noopener">página de docentes</a> do site da ESSAlcoitão.</p></div></section>
 """
     shell = (ROOT / "equipa.html").read_text(encoding="utf-8")
     m = re.search(r'<svg class="motif motif-sm".*?</svg>', shell, flags=re.S)
