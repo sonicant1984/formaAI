@@ -148,3 +148,16 @@
     });
   });
 })();
+
+// Participantes: em ecrãs táteis, tocar no cartão vira-o
+(function () {
+  var cards = document.querySelectorAll('.participant-flip');
+  if (!cards.length) return;
+  var tactil = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () { if (tactil) c.classList.toggle('is-flipped'); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('is-flipped'); }
+    });
+  });
+})();

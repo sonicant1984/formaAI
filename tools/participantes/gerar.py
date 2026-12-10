@@ -78,7 +78,13 @@ def main(csv_path):
         else:
             av = f'<span class="avatar" aria-hidden="true">{ini}</span>'
         cat = f'{E(d["cat"])}<br>{E(d["dep"])}' if d else "Docente da ESSAlcoitão"
-        cards += f'<div class="card participant">{av}<h3>{E(nome)}</h3><p class="small muted">{cat}</p></div>'
+        if d and d["foto"]:
+            cards += (f'<div class="participant-flip" tabindex="0" aria-label="{E(nome)}"><div class="flip-inner">'
+                      f'<div class="card participant flip-front">{av}<h3>{E(nome)}</h3><p class="small muted">{cat}</p></div>'
+                      f'<div class="flip-back" aria-hidden="true"><img src="{d["foto"]}" alt="" loading="lazy">'
+                      f'<span class="flip-name">{E(nome)}</span></div></div></div>')
+        else:
+            cards += f'<div class="card participant">{av}<h3>{E(nome)}</h3><p class="small muted">{cat}</p></div>'
     if not cards:
         cards = '<div class="placeholder" style="grid-column:1/-1">Ainda não existem participantes a apresentar. A lista é atualizada diariamente com as novas inscrições.</div>'
     n = len(rows)
